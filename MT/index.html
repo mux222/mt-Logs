@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MT | LOGS TEAM OFFICIAL PORTAL</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Noto+Sans+Arabic:wght@300;600;800&display=swap');
+
+        :root {
+            --bg: #050505; --card: #0c0c0c; --orange: #ff6a00; --red: #ff4d4d;
+            --border: rgba(255, 255, 255, 0.05); --text-dim: #777; --glow: rgba(255, 106, 0, 0.4);
+            --orange-beam: radial-gradient(circle at center, rgba(255, 106, 0, 0.15) 0%, transparent 70%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Noto Sans Arabic', sans-serif; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        body { background: var(--bg); color: #fff; overflow-x: hidden; }
+
+        .overlay { position: fixed; inset: 0; background: radial-gradient(circle, #1a0a00 0%, #050505 100%); z-index: 9999; display: flex; justify-content: center; align-items: center; }
+        .auth-card { background: var(--card); border: 1px solid var(--border); padding: 40px; border-radius: 30px; width: 420px; text-align: center; }
+        input, select, textarea { width: 100%; background: #111; border: 1px solid var(--border); color: #fff; padding: 14px; border-radius: 12px; outline: none; margin-bottom: 15px; }
+        .btn-orange { background: var(--orange); color: #000; border: none; padding: 14px; border-radius: 12px; font-weight: 800; cursor: pointer; width: 100%; }
+
+        nav { padding: 15px 6%; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); backdrop-filter: blur(20px); position: sticky; top: 0; z-index: 1000; background: rgba(5,5,5,0.8); }
+        .logo { font-family: 'Orbitron'; font-weight: 900; font-size: 1.4rem; cursor: pointer; }
+        .logo span { color: var(--orange); }
+        .nav-links span { color: var(--text-dim); margin-right: 20px; cursor: pointer; font-size: 0.9rem; }
+        .nav-links span.active { color: #fff; font-weight: bold; border-bottom: 2px solid var(--orange); padding-bottom: 5px; }
+
+        .container { width: 90%; max-width: 1400px; margin: 40px auto; }
+        .section { display: none; animation: fadeIn 0.6s ease; }
+        .active-section { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .glow-hover:hover { 
+            border-color: var(--orange); 
+            box-shadow: 0 0 30px rgba(255, 106, 0, 0.15); 
+            background-image: var(--orange-beam);
+            transform: translateY(-5px);
+        }
+
+        .main-hero-card { background: var(--card); border: 1px solid var(--border); border-radius: 30px; padding: 60px; border-right: 6px solid var(--orange); margin-bottom: 25px; position: relative; }
+        .main-hero-card h1 { font-size: 4rem; line-height: 1.1; }
+        .bento-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 40px; }
+        .sub-card { background: var(--card); border: 1px solid var(--border); padding: 35px; border-radius: 24px; text-align: center; position: relative; }
+        
+        .achievement-title { font-size: 1.8rem; color: var(--orange); margin-bottom: 20px; border-right: 4px solid var(--orange); padding-right: 15px; font-weight: 800; }
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 40px; }
+        .stat-box { background: var(--card); border: 1px solid var(--border); padding: 25px; border-radius: 20px; text-align: center; }
+        .stat-box h2 { font-family: 'Orbitron'; color: var(--orange); font-size: 2.2rem; }
+        .stat-box p { font-size: 0.8rem; color: var(--text-dim); margin-top: 5px; }
+
+        .category-title { font-size: 1.5rem; color: var(--orange); border-right: 4px solid var(--orange); padding-right: 15px; margin: 40px 0 30px; font-family: 'Orbitron'; }
+        .managers-row { display: flex; justify-content: center; align-items: center; gap: 40px; flex-wrap: wrap; margin-bottom: 60px; }
+        .member-card { background: var(--card); border: 1px solid var(--border); padding: 30px; border-radius: 24px; text-align: center; min-width: 220px; }
+        .member-card img { width: 130px; height: 130px; border-radius: 50%; border: 3px solid #222; margin-bottom: 15px; object-fit: cover; }
+        .manager-center { transform: scale(1.18); border-color: var(--orange); z-index: 5; box-shadow: 0 0 30px var(--glow); }
+        .team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; }
+        .team-grid img { width: 90px; height: 90px; }
+
+        .ticket-options {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        .option-btn {
+            flex: 1;
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 20px;
+            border-radius: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .option-btn i {
+            font-size: 2rem;
+            color: var(--orange);
+            margin-bottom: 10px;
+            display: block;
+        }
+        .option-btn h3 {
+            color: #fff;
+            margin-bottom: 5px;
+        }
+        .option-btn p {
+            color: var(--text-dim);
+            font-size: 0.8rem;
+        }
+        .option-btn.active {
+            border-color: var(--orange);
+            background: rgba(255, 106, 0, 0.1);
+            box-shadow: 0 0 20px var(--glow);
+        }
+        .option-btn:hover {
+            border-color: var(--orange);
+            transform: translateY(-5px);
+        }
+
+        .ticket-panel {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+        .ticket-panel.active-panel {
+            display: block;
+        }
+
+        .chat-layout { display: grid; grid-template-columns: 380px 1fr; gap: 20px; height: 650px; }
+        .sidebar { background: #0a0a0a; border: 1px solid var(--border); border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; }
+        .t-item { background: #111; padding: 18px; border-radius: 18px; border: 1px solid var(--border); margin: 10px; cursor: pointer; border-right: 5px solid transparent; }
+        .t-item.active { border-color: var(--orange); background: #161616; }
+        .t-item.status-done { border-right-color: var(--red); opacity: 0.6; }
+        .chat-window { background: #0a0a0a; border: 1px solid var(--border); border-radius: 24px; display: flex; flex-direction: column; overflow: hidden; }
+        .msgs-area { flex-grow: 1; padding: 30px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; }
+        .msg { max-width: 75%; padding: 15px; border-radius: 18px; font-size: 0.95rem; }
+        .msg-author { font-size: 0.65rem; font-weight: 900; display: block; margin-bottom: 5px; color: var(--orange); }
+        .msg-admin { align-self: flex-start; background: #1a1a1a; border: 1px solid #222; }
+        .msg-logs { align-self: flex-end; background: var(--orange); color: #000; font-weight: 800; }
+        .msg-system { align-self: center; font-size: 0.75rem; color: #fff; background: rgba(255, 77, 77, 0.15); border: 1px solid var(--red); padding: 8px 20px; border-radius: 50px; font-weight: bold; }
+        .msg img, .msg video { max-width: 100%; border-radius: 10px; margin-top: 10px; display: block; max-height: 300px; object-fit: contain; }
+
+        .hide { display: none !important; }
+        .msg-logs .msg-author { color: #000 !important; }
+        
+        .goal-row { display: flex; gap: 20px; align-items: center; margin-bottom: 25px; background: #0f0f0f; padding: 15px; border-radius: 20px; border-left: 3px solid var(--orange); text-align: right; }
+        .goal-icon { font-size: 2rem; color: var(--orange); }
+        
+        .empty-tickets-msg {
+            padding: 40px 20px;
+            text-align: center;
+            color: var(--orange);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .tickets-header {
+            padding: 15px;
+            border-bottom: 1px solid var(--border);
+            color: var(--orange);
+            font-weight: bold;
+            text-align: center;
+            font-size: 0.9rem;
+            background: #0f0f0f;
+        }
+        
+        .loading-spinner {
+            text-align: center;
+            padding: 40px;
+            color: var(--orange);
+        }
+        
+        .file-info {
+            font-size: 0.7rem;
+            color: var(--text-dim);
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="auth-screen" class="overlay">
+        <div id="login-box" class="auth-card">
+            <h1 style="font-family: 'Orbitron';">MT <span>LOGS</span></h1>
+            <input type="text" id="l-user" placeholder="اسم المستخدم">
+            <input type="password" id="l-pass" placeholder="كلمة المرور">
+            <button class="btn-orange" onclick="handleLogin()">دخول للنظام</button>
+            <p style="margin-top: 20px; font-size: 0.8rem; color: var(--text-dim);">ليس لديك حساب؟ <a href="#" onclick="toggleAuth(true)" style="color: var(--orange);">سجل الآن</a></p>
+        </div>
+        <div id="reg-box" class="auth-card hide">
+            <h1>طلب <span>انضمام</span></h1>
+            <input type="text" id="r-user" placeholder="اسم المستخدم الجديد">
+            <input type="password" id="r-pass" placeholder="كلمة المرور">
+            <select id="r-role"><option value="admin">إداري (Staff)</option><option value="logs">عضو Logs Team</option></select>
+            <button class="btn-orange" onclick="handleRegister()">تقديم الطلب</button>
+            <p onclick="toggleAuth(false)" style="margin-top:20px; cursor:pointer; font-size:0.8rem; color:var(--text-dim);">العودة للدخول</p>
+        </div>
+    </div>
+
+    <div id="main-app" class="hide">
+        <nav>
+            <div class="logo" onclick="showSec('home')">MT <span>Logs</span></div>
+            <div class="nav-links">
+                <span id="n-home" class="active" onclick="showSec('home')">الرئيسية</span>
+                <span id="n-team" onclick="showSec('team')">المسؤولين</span>
+                <span id="n-goals" onclick="showSec('goals')">أهدافنا</span>
+                <span id="n-tickets" onclick="showSec('tickets')" style="color: var(--orange); font-weight: 800;">التذاكر</span>
+                <span id="n-manage" class="hide" onclick="showSec('manage')">الإدارة</span>
+                <span id="n-profile" onclick="showSec('profile')"><i class="fa-solid fa-user-gear"></i> الإعدادات</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:15px;">
+                <div id="role-badge" style="color:var(--orange); font-weight:900; border:1px solid var(--orange); padding:5px 12px; border-radius:50px; font-size:0.75rem;">---</div>
+                <i class="fa-solid fa-power-off" style="color:var(--red); cursor:pointer;" onclick="location.reload()"></i>
+            </div>
+        </nav>
+
+        <div class="container">
+            
+            <div id="s-home" class="section active-section">
+                <div class="main-hero-card glow-hover">
+                    <h1>Logs Team<br> <span style="color: var(--orange);">Mystery Town</span></h1>
+                    <p>مسؤوليتنا متابعة السجلات والتأكد من سلامة الإجراءات داخل السيرفر. نركز على كشف أي تلاعب أو استغلال يؤثر على تجربة اللاعبين، ونعمل بشكل مستمر للحفاظ على بيئة لعب عادلة ومنظمة. هدفنا الأساسي هو دعم الاستقرار والثقة داخل المجتمع من خلال المتابعة الدقيقة والتعامل المهني مع مختلف الحالات داخل السيرفر.</p>
+                </div>
+                <h3 class="achievement-title">إنجازات Logs Team (الـ 30 يوم الماضية)</h3>
+                <div class="stats-grid">
+                    <div class="stat-box glow-hover"><h2>140</h2><p>مخالف</p></div>
+                    <div class="stat-box glow-hover"><h2>81</h2><p>هاك</p></div>
+                    <div class="stat-box glow-hover"><h2>0%</h2><p>تخريب خلال الحدث الأخير</p></div>
+                    <div class="stat-box glow-hover" style="border-color: var(--orange);"><h2 style="font-size: 1.5rem;">فوري</h2><p>وقت الاستجابة</p></div>
+                </div>
+                <div class="bento-grid">
+                    <div class="sub-card glow-hover" style="grid-column: span 2; text-align: right;">
+                        <h3 style="color: var(--orange);"><i class="fa-solid fa-bolt"></i> ضربات استباقية</h3>
+                        <p style="margin-top: 15px; color: var(--text-dim);">تمكن الفريق خلال الفترة الماضية من رصد عدة محاولات غير مصرح بها لاستهداف ملفات السيرفر، وتم التعامل معها واتخاذ الإجراءات اللازمة بحق المتسببين خلال وقت قياسي. نحرص بشكل مستمر على متابعة السجلات وتحليل الحالات لضمان استقرار السيرفر والحفاظ على بيئة آمنة وعادلة لجميع اللاعبين.</p>
+                    </div>
+                    <div class="sub-card glow-hover"><h3>الريادة التقنية</h3><p style="color:var(--text-dim); font-size:0.85rem; margin-top:15px;">نطبق أحدث تقنيات الـ Tracking والـ Logs لضمان بيئة لعب نظيفة 100%.</p></div>
+                </div>
+            </div>
+
+            <div id="s-team" class="section">
+                <div class="category-title">Managers</div>
+                <div class="managers-row">
+                    <div class="member-card glow-hover"><img src="https://i.postimg.cc/67PvHZ08/ce8f0b8d33b78b374f1bb5befb384664.webp"><h4>Hazem</h4><p>Manager</p></div>
+                    <div class="member-card manager-center glow-hover"><img src="https://i.postimg.cc/bGrnHgQn/a600e837cb02c2686385ec98c653b650.webp"><h4>Abdulmalik</h4><p>Manager</p></div>
+                    <div class="member-card glow-hover"><img src="https://i.postimg.cc/McHBb5yj/1a193e863f6c77744178d5e35aa5b2f4.webp"><h4>ERIC</h4><p>Manager</p></div>
+                </div>
+                <div class="category-title">Leader</div>
+                <div style="display:flex; justify-content:center; margin-bottom:50px;"><div class="member-card glow-hover" style="min-width:260px;"><img src="https://i.postimg.cc/d7fyWCB1/08dc51c773720277f5ff1070bab6d13e.webp"><h4>Meshal</h4><p>Team Leader</p></div></div>
+                <div class="category-title">Members</div>
+                <div class="team-grid">
+                    <div class="member-card glow-hover"><img src="https://i.postimg.cc/B8zKhFgL/e8aae06603194b6be3576ea76bff3281.webp"><h4>Qm7md</h4><p>Member</p></div>
+                    <div class="member-card glow-hover"><img src="https://i.postimg.cc/8FY6yvHF/4f061a337c25e1054e07f6e4e35e76b6.webp"><h4>Saad</h4><p>Member</p></div>
+                    <div class="member-card glow-hover"><img src="https://i.postimg.cc/KKWM9TNR/9ce4c94a556a96c2bfe1333cb8ee0dc5.webp"><h4>Mjeed</h4><p>Member</p></div>
+                    <div class="member-card glow-hover"><img src="https://i.postimg.cc/GBfyMDQ9/770dd8597a42a19217a035305a352aee.webp"><h4>Mod</h4><p>Member</p></div>
+                    <div class="member-card glow-hover"><img src="https://i.postimg.cc/JyFkTXqh/a983d12b6e78113d823387c14c442b61.webp"><h4>Rakan</h4><p>Member</p></div>
+                    <div class="member-card glow-hover"><img src="https://i.postimg.cc/LqW1yPT8/60b49929b666ef976263261f2d59357d.webp"><h4>WL2</h4><p>Member</p></div>
+                    <div class="member-card glow-hover"><img src="https://i.postimg.cc/v1KVPnzH/1756a6bd283fd95ccd48509c92e75af6.webp"><h4>RT</h4><p>Member</p></div>
+                </div>
+            </div>
+
+            <div id="s-goals" class="section">
+                <div class="sub-card glow-hover" style="text-align: right; padding: 50px;">
+                    <h2 style="color:var(--orange); margin-bottom:40px; font-weight:900;">اهداف عمل قسم Logs Team</h2>
+                    <div class="goal-row"><div class="goal-icon"><i class="fa-solid fa-chart-line"></i></div><div><h4>الرقابة والرصد التقني</h4><p style="color:var(--text-dim);">ممارسة أعلى مستويات الرقابة التقنية على كافة السجلات والعمليات داخل النظام، ورصد أي نشاط مشبوه أو محاولات عبث تمس أمن واستقرار السيرفر.</p></div></div>
+                    <div class="goal-row"><div class="goal-icon"><i class="fa-solid fa-gavel"></i></div><div><h4>ترسيخ العدالة الإدارية</h4><p style="color:var(--text-dim);">المساهمة في دعم العدالة الإدارية عبر تقديم أدلة رقمية دقيقة وموثوقة، تضمن اتخاذ القرارات وفق أسس عادلة واحترافية بعيدة عن الاجتهادات الشخصية.</p></div></div>
+                    <div class="goal-row"><div class="goal-icon"><i class="fa-solid fa-user-shield"></i></div><div><h4>حماية سرية المعلومات</h4><p style="color:var(--text-dim);">الحفاظ التام على خصوصية بيانات المجتمع والمعلومات الحساسة، والتعامل معها وفق أعلى معايير السرية والمهنية المعتمدة داخل الإدارة.</p></div></div>
+                    <div class="goal-row"><div class="goal-icon"><i class="fa-solid fa-file-contract"></i></div><div><h4>التوثيق وإعداد التقارير</h4><p style="color:var(--text-dim);">إعداد تقارير رقابية وأمنية دورية تُرفع للإدارة العليا، تتضمن المستجدات والحالات المرصودة والإجراءات المتخذة والتوصيات اللازمة لتعزيز الأمن التنظيمي.</p></div></div>
+                </div>
+            </div>
+
+            <div id="s-tickets" class="section">
+                <div class="ticket-options" id="ticketOptions">
+                    <div class="option-btn" id="myTicketsOption" onclick="showMyTicketsPanel()">
+                        <i class="fa-solid fa-ticket"></i>
+                        <h3>📋 تذاكري</h3>
+                        <p>عرض التذاكر المفتوحة الخاصة بك</p>
+                    </div>
+                    <div class="option-btn" id="createTicketOption" onclick="showCreateTicketPanel()">
+                        <i class="fa-solid fa-plus-circle"></i>
+                        <h3>➕ إنشاء تذكرة</h3>
+                        <p>فتح تذكرة جديدة للمشاكل والاستفسارات</p>
+                    </div>
+                </div>
+
+                <div id="create-ticket-panel" class="ticket-panel">
+                    <div class="sub-card" style="max-width: 600px; margin: 0 auto;">
+                        <h3 style="color:var(--orange); margin-bottom:20px;">فتح تذكرة تواصل جديدة</h3>
+                        <input type="text" id="t-sub" placeholder="عنوان التكت">
+                        <textarea id="t-body" placeholder="اشرح المشكلة بالتفصيل هنا..." style="height: 120px;"></textarea>
+                        <div style="display:flex; align-items:center; gap:10px; margin-bottom:15px; flex-wrap:wrap;">
+                            <label style="cursor:pointer; background:#222; padding:10px; border-radius:10px; border:1px solid var(--border);"><input type="file" id="t-init-file" accept="image/*,video/*" hidden onchange="previewFile(this)"><i class="fa-solid fa-paperclip"></i> مرفق</label>
+                            <span id="f-ready" style="font-size:0.75rem; color:var(--orange);">لا يوجد مرفق</span>
+                            <span id="file-size-warning" style="font-size:0.7rem; color:var(--orange);"></span>
+                        </div>
+                        <div id="file-preview"></div>
+                        <button class="btn-orange" onclick="sendTicket()">إرسال التذكرة</button>
+                    </div>
+                </div>
+
+                <div id="view-tickets-panel" class="ticket-panel">
+                    <div class="chat-layout">
+                        <div class="sidebar">
+                            <div class="tickets-header">
+                                <i class="fa-regular fa-rectangle-list"></i> قائمة التذاكر
+                            </div>
+                            <div class="sidebar-list" id="t-list"></div>
+                        </div>
+                        <div class="chat-window">
+                            <div class="chat-header" style="padding: 15px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;">
+                                <div id="logs-btns" class="hide" style="display:flex; gap:10px;">
+                                    <button onclick="upStatus('done')" style="background:var(--red); border:none; padding:8px 15px; border-radius:8px; color:#fff; font-weight:900; cursor:pointer;">إغلاق</button>
+                                    <button id="claim-btn" onclick="upStatus('working')" style="background:var(--orange); border:none; padding:8px 15px; border-radius:8px; color:#000; font-weight:900; cursor:pointer;">استلام</button>
+                                </div>
+                                <h4 id="chat-title">اختر تذكرة</h4>
+                            </div>
+                            <div class="msgs-area" id="msg-box"></div>
+                            <div style="padding:20px; border-top:1px solid var(--border); display:flex; gap:10px; flex-wrap:wrap;">
+                                <label style="cursor:pointer; background:#151515; padding:12px; border-radius:10px;"><input type="file" id="reply-file" accept="image/*,video/*" hidden onchange="previewReplyFile(this)"><i class="fa-solid fa-image"></i> مرفق</label>
+                                <span id="reply-file-info" style="font-size:0.7rem; color:var(--orange);"></span>
+                                <input type="text" id="chat-inp" placeholder="اكتب ردك..." style="flex:1; margin:0; min-width:150px;">
+                                <button class="btn-orange" style="width:auto; padding:0 30px;" onclick="sendRep()">إرسال</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="s-manage" class="section">
+                <div class="sub-card"><h2>إدارة الأعضاء والقبول</h2><div id="u-table-area" style="margin-top:20px;"></div></div>
+            </div>
+
+            <div id="s-profile" class="section">
+                <div class="sub-card" style="max-width:500px; margin:0 auto;">
+                    <h2 style="color:var(--orange); margin-bottom:30px;">إعدادات الحساب</h2>
+                    <input type="text" id="p-new-user" placeholder="الاسم الجديد">
+                    <input type="password" id="p-new-pass" placeholder="كلمة المرور الجديدة">
+                    <button class="btn-orange" onclick="updateProfile()">حفظ</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // ========== IndexedDB Setup ==========
+        const DB_NAME = 'MT_Logs_DB';
+        const DB_VERSION = 2;
+        let db = null;
+        
+        function openDatabase() {
+            return new Promise((resolve, reject) => {
+                const request = indexedDB.open(DB_NAME, DB_VERSION);
+                
+                request.onerror = () => reject(request.error);
+                request.onsuccess = () => {
+                    db = request.result;
+                    resolve(db);
+                };
+                
+                request.onupgradeneeded = (event) => {
+                    const db = event.target.result;
+                    
+                    // Store للمستخدمين
+                    if (!db.objectStoreNames.contains('users')) {
+                        const userStore = db.createObjectStore('users', { keyPath: 'user' });
+                        userStore.createIndex('status', 'status');
+                    }
+                    
+                    // Store للتذاكر
+                    if (!db.objectStoreNames.contains('tickets')) {
+                        const ticketStore = db.createObjectStore('tickets', { keyPath: 'id' });
+                        ticketStore.createIndex('creator', 'creator');
+                        ticketStore.createIndex('status', 'status');
+                        ticketStore.createIndex('createdAt', 'createdAt');
+                    }
+                    
+                    // Store للمرفقات (للملفات الكبيرة)
+                    if (!db.objectStoreNames.contains('attachments')) {
+                        db.createObjectStore('attachments', { keyPath: 'id' });
+                    }
+                };
+            });
+        }
+        
+        async function loadUsers() {
+            return new Promise((resolve, reject) => {
+                const transaction = db.transaction(['users'], 'readonly');
+                const store = transaction.objectStore('users');
+                const request = store.getAll();
+                request.onsuccess = () => {
+                    if (request.result.length === 0) {
+                        // بيانات افتراضية
+                        const defaultUsers = [{user:'admin', pass:'429', role:'manager', status:'active'}];
+                        const tx = db.transaction(['users'], 'readwrite');
+                        defaultUsers.forEach(u => tx.objectStore('users').add(u));
+                        tx.oncomplete = () => resolve(defaultUsers);
+                        tx.onerror = () => resolve(defaultUsers);
+                    } else {
+                        resolve(request.result);
+                    }
+                };
+                request.onerror = () => resolve([]);
+            });
+        }
+        
+        async function saveUsers(users) {
+            const transaction = db.transaction(['users'], 'readwrite');
+            const store = transaction.objectStore('users');
+            await store.clear();
+            users.forEach(u => store.add(u));
+            return new Promise((resolve) => { transaction.oncomplete = resolve; });
+        }
+        
+        async function loadTickets() {
+            return new Promise((resolve, reject) => {
+                const transaction = db.transaction(['tickets'], 'readonly');
+                const store = transaction.objectStore('tickets');
+                const request = store.getAll();
+                request.onsuccess = () => resolve(request.result || []);
+                request.onerror = () => resolve([]);
+            });
+        }
+        
+        async function saveTicket(ticket) {
+            const transaction = db.transaction(['tickets'], 'readwrite');
+            const store = transaction.objectStore('tickets');
+            store.put(ticket);
+            return new Promise((resolve) => { transaction.oncomplete = resolve; });
+        }
+        
+        async function deleteTicket(id) {
+            const transaction = db.transaction(['tickets'], 'readwrite');
+            const store = transaction.objectStore('tickets');
+            store.delete(id);
+            return new Promise((resolve) => { transaction.oncomplete = resolve; });
+        }
+        
+        // ========== Application Variables ==========
+        let dbUsers = [];
+        let dbTickets = [];
+        let curU = null;
+        let actID = null;
+        let pendingFile = null;
+        let pendingReplyFile = null;
+        
+        // ========== Helper Functions ==========
+        async function syncUsers() { await saveUsers(dbUsers); }
+        async function syncTickets() { 
+            for (const ticket of dbTickets) {
+                await saveTicket(ticket);
+            }
+        }
+        
+        function toggleAuth(reg) { 
+            document.getElementById('login-box').classList.toggle('hide', reg); 
+            document.getElementById('reg-box').classList.toggle('hide', !reg); 
+        }
+        
+        async function handleRegister() {
+            const u = document.getElementById('r-user').value, p = document.getElementById('r-pass').value, r = document.getElementById('r-role').value;
+            if(!u || !p) return alert("أكمل البيانات");
+            if(dbUsers.find(x => x.user === u)) return alert("الاسم موجود بالفعل!");
+            dbUsers.push({user:u, pass:p, role:r, status:'pending'});
+            await syncUsers();
+            alert("طلبك قيد الانتظار!"); 
+            toggleAuth(false);
+        }
+        
+        async function handleLogin() {
+            const u = document.getElementById('l-user').value, p = document.getElementById('l-pass').value;
+            const f = dbUsers.find(x => x.user === u && x.pass === p);
+            if(!f || f.status === 'pending') return alert("بيانات خاطئة أو غير مقبول!");
+            await startApp(f);
+        }
+        
+        async function startApp(user) {
+            curU = user; 
+            document.getElementById('auth-screen').classList.add('hide'); 
+            document.getElementById('main-app').classList.remove('hide');
+            document.getElementById('role-badge').innerText = user.role.toUpperCase();
+            
+            if(user.role === 'manager') { 
+                document.getElementById('n-manage').classList.remove('hide'); 
+                renderUserTable(); 
+            } else {
+                document.getElementById('n-manage').classList.add('hide');
+            }
+            
+            const ticketOptions = document.getElementById('ticketOptions');
+            const logsBtns = document.getElementById('logs-btns');
+            
+            if(user.role === 'admin') {
+                if(ticketOptions) ticketOptions.classList.remove('hide');
+                if(logsBtns) logsBtns.classList.add('hide');
+                showCreateTicketPanel();
+            } else {
+                if(ticketOptions) ticketOptions.classList.add('hide');
+                if(logsBtns) logsBtns.classList.remove('hide');
+                document.getElementById('create-ticket-panel').classList.remove('active-panel');
+                document.getElementById('view-tickets-panel').classList.add('active-panel');
+                await renderT();
+            }
+        }
+        
+        function showSec(sectionId) {
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.classList.remove('active-section');
+            });
+            
+            const targetSection = document.getElementById('s-' + sectionId);
+            if (targetSection) {
+                targetSection.classList.add('active-section');
+            }
+            
+            const navSpans = document.querySelectorAll('.nav-links span');
+            navSpans.forEach(span => {
+                span.classList.remove('active');
+            });
+            
+            let activeSpan = null;
+            if (sectionId === 'home') activeSpan = document.getElementById('n-home');
+            else if (sectionId === 'team') activeSpan = document.getElementById('n-team');
+            else if (sectionId === 'goals') activeSpan = document.getElementById('n-goals');
+            else if (sectionId === 'tickets') activeSpan = document.getElementById('n-tickets');
+            else if (sectionId === 'manage') activeSpan = document.getElementById('n-manage');
+            else if (sectionId === 'profile') activeSpan = document.getElementById('n-profile');
+            
+            if (activeSpan) {
+                activeSpan.classList.add('active');
+            }
+        }
+        
+        function previewFile(input) {
+            const file = input.files[0];
+            const warningSpan = document.getElementById('file-size-warning');
+            const readySpan = document.getElementById('f-ready');
+            
+            if(!file) {
+                pendingFile = null;
+                readySpan.innerText = 'لا يوجد مرفق';
+                warningSpan.innerText = '';
+                document.getElementById('file-preview').innerHTML = '';
+                return;
+            }
+            
+            const fileSizeMB = (file.size / 1024 / 1024).toFixed(2);
+            readySpan.innerText = `✓ جاهز: ${file.name} (${fileSizeMB} MB)`;
+            warningSpan.innerText = '✓ يمكن رفع الملف (IndexedDB يدعم الأحجام الكبيرة)';
+            pendingFile = file;
+            
+            const previewDiv = document.getElementById('file-preview');
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                if(file.type.startsWith('image')) {
+                    previewDiv.innerHTML = `<img src="${e.target.result}" style="max-width:200px; max-height:150px; border-radius:10px; margin-top:10px;">`;
+                } else if(file.type.startsWith('video')) {
+                    previewDiv.innerHTML = `<video src="${e.target.result}" style="max-width:200px; max-height:150px; border-radius:10px; margin-top:10px;" controls></video>`;
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+        
+        function previewReplyFile(input) {
+            const file = input.files[0];
+            const infoSpan = document.getElementById('reply-file-info');
+            
+            if(!file) {
+                pendingReplyFile = null;
+                infoSpan.innerText = '';
+                return;
+            }
+            
+            const fileSizeMB = (file.size / 1024 / 1024).toFixed(2);
+            infoSpan.innerText = `✓ ${file.name} (${fileSizeMB} MB) - اضغط إرسال`;
+            pendingReplyFile = file;
+            input.value = '';
+        }
+        
+        function showCreateTicketPanel() {
+            document.getElementById('create-ticket-panel').classList.add('active-panel');
+            document.getElementById('view-tickets-panel').classList.remove('active-panel');
+            document.getElementById('myTicketsOption').classList.remove('active');
+            document.getElementById('createTicketOption').classList.add('active');
+            pendingFile = null;
+            document.getElementById('t-init-file').value = '';
+            document.getElementById('file-preview').innerHTML = '';
+            document.getElementById('f-ready').innerText = 'لا يوجد مرفق';
+            document.getElementById('file-size-warning').innerText = '';
+        }
+        
+        async function showMyTicketsPanel() {
+            document.getElementById('create-ticket-panel').classList.remove('active-panel');
+            document.getElementById('view-tickets-panel').classList.add('active-panel');
+            document.getElementById('myTicketsOption').classList.add('active');
+            document.getElementById('createTicketOption').classList.remove('active');
+            await renderMyTicketsList();
+        }
+        
+        async function renderMyTicketsList() {
+            const list = document.getElementById('t-list');
+            if(!list) return;
+            
+            const myOpenTickets = dbTickets.filter(t => t.creator === curU.user && t.status !== 'done');
+            
+            list.innerHTML = '';
+            
+            if(myOpenTickets.length === 0) {
+                list.innerHTML = '<div class="empty-tickets-msg"><i class="fa-regular fa-circle-xmark"></i> 🚫 لا يوجد تكتات مفتوحة</div>';
+                document.getElementById('chat-title').innerText = 'لا توجد تذاكر';
+                document.getElementById('msg-box').innerHTML = '<div style="padding:20px; text-align:center; color:var(--text-dim);">📭 لم تقم بفتح أي تذكرة مفتوحة حتى الآن</div>';
+                actID = null;
+                return;
+            }
+            
+            myOpenTickets.forEach(t => {
+                const d = document.createElement('div');
+                d.className = `t-item status-${t.status} ${actID === t.id ? 'active' : ''}`;
+                d.innerHTML = `<strong>${t.subject}</strong><br><small>من: ${t.creator}</small><br><small style="color:var(--orange);">${t.status === 'open' ? '📋 مفتوحة' : '⚙️ قيد المعالجة'}</small>`;
+                d.onclick = () => { loadC(t.id); };
+                list.appendChild(d);
+            });
+        }
+        
+        async function renderT() {
+            const list = document.getElementById('t-list');
+            if(!list) return;
+            
+            list.innerHTML = '';
+            let filtered = dbTickets.filter(t => t.status !== 'done');
+            
+            if(filtered.length === 0) {
+                list.innerHTML = '<div class="empty-tickets-msg">📭 لا توجد تذاكر مفتوحة حالياً</div>';
+                return;
+            }
+            
+            filtered.forEach(t => {
+                const d = document.createElement('div');
+                d.className = `t-item status-${t.status} ${actID === t.id ? 'active' : ''}`;
+                d.innerHTML = `<strong>${t.subject}</strong><br><small>من: ${t.creator}</small><br><small style="color:var(--orange);">${t.status === 'open' ? '📋 مفتوحة' : '⚙️ قيد المعالجة'}</small>`;
+                d.onclick = () => loadC(t.id);
+                list.appendChild(d);
+            });
+        }
+        
+        async function sendTicket() {
+            const s = document.getElementById('t-sub').value, b = document.getElementById('t-body').value;
+            if(!s || !b) return alert("أكمل البيانات (العنوان والشرح)");
+            
+            const nt = {
+                id: Date.now(), 
+                subject: s, 
+                creator: curU.user, 
+                status: 'open', 
+                createdAt: new Date().toISOString(),
+                msgs: [{sender:'admin', senderName:curU.user, type:'text', text:b, timestamp: Date.now()}]
+            };
+            
+            const finalize = async () => {
+                dbTickets.unshift(nt); 
+                await syncTickets();
+                showMyTicketsPanel();
+                await loadC(nt.id);
+                document.getElementById('t-sub').value = '';
+                document.getElementById('t-body').value = '';
+                document.getElementById('t-init-file').value = '';
+                document.getElementById('f-ready').innerText = 'لا يوجد مرفق';
+                document.getElementById('file-preview').innerHTML = '';
+                pendingFile = null;
+            };
+            
+            if(pendingFile) {
+                const reader = new FileReader();
+                reader.onload = async (e) => {
+                    nt.msgs.push({
+                        sender: 'admin', 
+                        senderName: curU.user, 
+                        type: pendingFile.type.startsWith('image') ? 'image' : 'video', 
+                        url: e.target.result,
+                        timestamp: Date.now()
+                    });
+                    await finalize();
+                };
+                reader.onerror = () => {
+                    alert("حدث خطأ في قراءة الملف");
+                    finalize();
+                };
+                reader.readAsDataURL(pendingFile);
+            } else {
+                await finalize();
+            }
+        }
+        
+        async function loadC(id) {
+            actID = id; 
+            const t = dbTickets.find(x => x.id === id);
+            if(!t) return;
+            document.getElementById('chat-title').innerText = t.subject;
+            renderMsgs(); 
+            if(curU.role === 'admin') {
+                await renderMyTicketsList();
+            } else {
+                await renderT();
+            }
+        }
+        
+        function renderMsgs() {
+            const box = document.getElementById('msg-box'); 
+            if(!box) return;
+            box.innerHTML = '';
+            const t = dbTickets.find(x => x.id === actID);
+            if(!t) return;
+            // ترتيب الرسائل حسب الوقت
+            const sortedMsgs = [...t.msgs].sort((a,b) => (a.timestamp || 0) - (b.timestamp || 0));
+            sortedMsgs.forEach(m => {
+                const d = document.createElement('div');
+                if(m.sender === 'system') { 
+                    d.className = 'msg-system'; 
+                    d.innerText = m.text; 
+                }
+                else {
+                    d.className = `msg ${m.sender === 'admin' ? 'msg-admin' : 'msg-logs'}`;
+                    let author = `<span class="msg-author">${m.senderName}</span>`;
+                    if(m.type === 'text') d.innerHTML = author + '<br>' + m.text;
+                    else if(m.type === 'image') d.innerHTML = author + `<img src="${m.url}" style="max-width:100%; border-radius:8px; margin-top:8px;" loading="lazy">`;
+                    else if(m.type === 'video') d.innerHTML = author + `<video src="${m.url}" controls style="max-width:100%; border-radius:8px; margin-top:8px;"></video>`;
+                }
+                box.appendChild(d);
+            });
+            box.scrollTop = box.scrollHeight;
+        }
+        
+        async function upStatus(s) {
+            const t = dbTickets.find(x => x.id === actID);
+            if(!t) return;
+            t.status = s;
+            t.msgs.push({sender: 'system', text: s === 'working' ? `⚠️ تم استلام التذكرة بواسطة: ${curU.user}` : `✅ تم إغلاق التذكرة بواسطة: ${curU.user}`, timestamp: Date.now()});
+            await syncTickets();
+            
+            if(s === 'done') {
+                if(curU.role === 'admin') {
+                    actID = null;
+                    await renderMyTicketsList();
+                    document.getElementById('msg-box').innerHTML = '<div style="padding:20px; text-align:center; color:var(--orange);">✅ التذكرة مغلقة. لا يمكنك عرضها مرة أخرى.</div>';
+                    document.getElementById('chat-title').innerText = 'التذكرة مغلقة';
+                } else {
+                    if(actID === t.id) {
+                        actID = null;
+                        document.getElementById('msg-box').innerHTML = '<div style="padding:20px; text-align:center; color:var(--text-dim);">التذكرة مغلقة</div>';
+                        document.getElementById('chat-title').innerText = 'اختر تذكرة';
+                    }
+                    await renderT();
+                }
+            } else {
+                if(curU.role === 'admin') {
+                    await renderMyTicketsList();
+                } else {
+                    await renderT();
+                }
+                if(actID) renderMsgs();
+            }
+        }
+        
+        async function sendRep() {
+            const inp = document.getElementById('chat-inp'); 
+            if(!inp.value.trim() && !pendingReplyFile) return;
+            if(!actID) return;
+            
+            const t = dbTickets.find(x => x.id === actID);
+            if(!t) return;
+            
+            const sendMessage = async (url, type, text) => {
+                t.msgs.push({
+                    sender: (curU.role === 'admin' ? 'admin' : 'logs'), 
+                    senderName: curU.user, 
+                    type: type,
+                    text: text,
+                    url: url,
+                    timestamp: Date.now()
+                });
+                await syncTickets();
+                inp.value = ''; 
+                document.getElementById('reply-file-info').innerText = '';
+                pendingReplyFile = null;
+                renderMsgs();
+            };
+            
+            if(pendingReplyFile) {
+                const reader = new FileReader();
+                reader.onload = async (e) => {
+                    await sendMessage(e.target.result, pendingReplyFile.type.startsWith('image') ? 'image' : 'video', null);
+                };
+                reader.readAsDataURL(pendingReplyFile);
+            } else if(inp.value.trim()) {
+                await sendMessage(null, 'text', inp.value);
+            }
+        }
+        
+        async function updateProfile() {
+            const nu = document.getElementById('p-new-user').value, np = document.getElementById('p-new-pass').value;
+            const uIdx = dbUsers.findIndex(x => x.user === curU.user);
+            if(nu) dbUsers[uIdx].user = nu;
+            if(np) dbUsers[uIdx].pass = np;
+            curU = dbUsers[uIdx]; 
+            await syncUsers();
+            alert("تم التحديث!");
+            if(nu) document.getElementById('role-badge').innerText = curU.role.toUpperCase();
+        }
+        
+        async function renderUserTable() {
+            const b = document.getElementById('u-table-area'); 
+            if(!b) return;
+            b.innerHTML = `<table style="width:100%; border-collapse:collapse;"><thead><tr><th style="text-align:right;">المستخدم</th><th style="text-align:right;">الرتبة</th><th style="text-align:right;">الإجراء</th></tr></thead><tbody id="ub"></tbody>赶舀`;
+            const body = document.getElementById('ub');
+            dbUsers.forEach(u => { 
+                if(u.user !== 'admin') {
+                    body.innerHTML += `<tr>
+                        <td style="padding:15px; border-bottom:1px solid var(--border);">${u.user}</td>
+                        <td style="padding:15px; border-bottom:1px solid var(--border);">${u.role.toUpperCase()}</td>
+                        <td style="padding:15px; border-bottom:1px solid var(--border);">${u.status === 'pending' ? `<button onclick="appU('${u.user}')" style="background:var(--orange); border:none; padding:5px 15px; border-radius:8px; cursor:pointer;">قبول</button>` : `<button onclick="delU('${u.user}')" style="background:var(--red); border:none; padding:5px 15px; border-radius:8px; color:white; cursor:pointer;">طرد</button>`}</td>
+                    </tr>`; 
+                }
+            });
+        }
+        
+        async function appU(n) { 
+            const user = dbUsers.find(x=>x.user===n);
+            if(user) user.status='active'; 
+            await syncUsers();
+            await renderUserTable(); 
+        }
+        
+        async function delU(n) { 
+            dbUsers = dbUsers.filter(x=>x.user!==n); 
+            await syncUsers();
+            await renderUserTable(); 
+            if(curU.user === n) location.reload();
+        }
+        
+        // ========== Initialize App ==========
+        async function init() {
+            try {
+                await openDatabase();
+                dbUsers = await loadUsers();
+                dbTickets = await loadTickets();
+                console.log('IndexedDB initialized successfully');
+            } catch (error) {
+                console.error('IndexedDB error:', error);
+                alert('حدث خطأ في قاعدة البيانات، سيتم استخدام التخزين المؤقت');
+                dbUsers = [{user:'admin', pass:'429', role:'manager', status:'active'}];
+                dbTickets = [];
+            }
+        }
+        
+        init();
+    </script>
+</body>
+</html>
